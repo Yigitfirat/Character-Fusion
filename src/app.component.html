@@ -1,0 +1,218 @@
+<main class="min-h-screen bg-gray-900 text-gray-200 font-sans p-4 sm:p-6 lg:p-8 selection:bg-cyan-500/30">
+  <div class="max-w-6xl mx-auto space-y-12">
+    <!-- HEADER -->
+    <header class="text-center">
+      <h1 class="text-4xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500 pb-2">
+        Character Fusion AI
+      </h1>
+      <p class="mt-2 text-lg text-gray-400 max-w-2xl mx-auto">Forge new identities. Fuse character DNA or combine heroes in a single universe. The future of character creation is now.</p>
+    </header>
+
+    <!-- STAGE 1: UPLOAD & DEFINE -->
+    <section class="bg-gray-800/40 border border-gray-700 rounded-2xl p-6 glow-border">
+      <h2 class="text-2xl font-semibold text-white mb-6 border-l-4 border-cyan-400 pl-4">STAGE 1: DEFINE CHARACTERS</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- BASE CHARACTER -->
+        <div class="space-y-4">
+          <label for="base-char-file" class="cursor-pointer group">
+            <span class="block text-xl font-medium text-cyan-300 mb-2">Base Character</span>
+            <p class="text-sm text-gray-400 mb-3">Provides the face, features, and physique.</p>
+            <div class="aspect-[3/4] border-2 border-dashed border-gray-600 rounded-lg group-hover:border-cyan-400 transition-colors flex items-center justify-center bg-gray-900/50 relative overflow-hidden">
+              @if (baseCharacterImage()) {
+                <img [src]="baseCharacterImage()" alt="Base Character Preview" class="object-cover w-full h-full rounded-lg transition-transform group-hover:scale-105">
+              } @else {
+                <div class="text-center text-gray-500 p-4">
+                  <svg class="mx-auto h-12 w-12 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+                  <p>Upload Image</p>
+                </div>
+              }
+            </div>
+          </label>
+          <input id="base-char-file" type="file" class="hidden" accept="image/*" (change)="onFileSelected($event, 'base')">
+          <div class="flex bg-gray-900/50 rounded-lg p-1">
+            <button (click)="setBaseCharacterGender('Male')" [class]="baseCharacterGender() === 'Male' ? 'bg-cyan-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-1.5 px-2 text-sm rounded-md transition-colors">Male</button>
+            <button (click)="setBaseCharacterGender('Female')" [class]="baseCharacterGender() === 'Female' ? 'bg-cyan-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-1.5 px-2 text-sm rounded-md transition-colors">Female</button>
+            <button (click)="setBaseCharacterGender('Unspecified')" [class]="baseCharacterGender() === 'Unspecified' ? 'bg-cyan-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-1.5 px-2 text-sm rounded-md transition-colors">Unspecified</button>
+          </div>
+        </div>
+
+        <!-- STYLE CHARACTER -->
+        <div class="space-y-4">
+          <label for="style-char-file" class="cursor-pointer group">
+            <span class="block text-xl font-medium text-fuchsia-400 mb-2">Style Character</span>
+            <p class="text-sm text-gray-400 mb-3">Provides the outfit, hair, and overall aesthetic.</p>
+            <div class="aspect-[3/4] border-2 border-dashed border-gray-600 rounded-lg group-hover:border-fuchsia-400 transition-colors flex items-center justify-center bg-gray-900/50 relative overflow-hidden">
+              @if (styleCharacterImage()) {
+                <img [src]="styleCharacterImage()" alt="Style Character Preview" class="object-cover w-full h-full rounded-lg transition-transform group-hover:scale-105">
+              } @else {
+                <div class="text-center text-gray-500 p-4">
+                  <svg class="mx-auto h-12 w-12 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                  <p>Upload Image</p>
+                </div>
+              }
+            </div>
+          </label>
+          <input id="style-char-file" type="file" class="hidden" accept="image/*" (change)="onFileSelected($event, 'style')">
+          <div class="flex bg-gray-900/50 rounded-lg p-1">
+            <button (click)="setStyleCharacterGender('Male')" [class]="styleCharacterGender() === 'Male' ? 'bg-fuchsia-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-1.5 px-2 text-sm rounded-md transition-colors">Male</button>
+            <button (click)="setStyleCharacterGender('Female')" [class]="styleCharacterGender() === 'Female' ? 'bg-fuchsia-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-1.5 px-2 text-sm rounded-md transition-colors">Female</button>
+            <button (click)="setStyleCharacterGender('Unspecified')" [class]="styleCharacterGender() === 'Unspecified' ? 'bg-fuchsia-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-1.5 px-2 text-sm rounded-md transition-colors">Unspecified</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CONFIGURE -->
+    <section class="bg-gray-800/40 border border-gray-700 rounded-2xl p-6">
+       <h2 class="text-2xl font-semibold text-white mb-6 border-l-4 border-cyan-400 pl-4">STAGE 2: CONFIGURE GENERATION</h2>
+       <div class="space-y-6">
+          <div>
+            <h3 class="text-xl font-medium text-gray-300 mb-3">Generation Mode</h3>
+            <div class="flex bg-gray-900/50 rounded-lg p-1">
+             <button (click)="setGenerationMode('remix')" [class]="generationMode() === 'remix' ? 'bg-cyan-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium">Character Remix</button>
+             <button (click)="setGenerationMode('combine')" [class]="generationMode() === 'combine' ? 'bg-fuchsia-600 text-white' : 'bg-transparent hover:bg-gray-700'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium">Combine Scene</button>
+           </div>
+          </div>
+          
+          <!-- DYNAMIC CONFIGURATION AREA -->
+          @if (generationMode() === 'remix') {
+             <div class="space-y-6 bg-gray-900/30 p-4 rounded-lg border border-gray-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <!-- Left column -->
+                  <div class="space-y-6">
+                    <div>
+                      <h3 class="text-lg font-medium text-gray-300 mb-2">Final Character's Gender</h3>
+                      <div class="grid grid-cols-3 gap-3">
+                        <button (click)="setFinalCharacterGender('Male')" [class]="finalCharacterGender() === 'Male' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="py-2 px-4 rounded-lg transition-colors">Male</button>
+                        <button (click)="setFinalCharacterGender('Female')" [class]="finalCharacterGender() === 'Female' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="py-2 px-4 rounded-lg transition-colors">Female</button>
+                        <button (click)="setFinalCharacterGender('Unspecified')" [class]="finalCharacterGender() === 'Unspecified' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="py-2 px-4 rounded-lg transition-colors">Unspecified</button>
+                      </div>
+                    </div>
+                     <div>
+                      <h3 class="text-lg font-medium text-gray-300 mb-2">Output Format</h3>
+                      <div class="flex bg-gray-700/50 rounded-lg p-1">
+                        <button (click)="setGenerationType('image')" [class]="generationType() === 'image' ? 'bg-cyan-600 text-white' : 'bg-transparent hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium">Image</button>
+                        <button (click)="setGenerationType('video')" [class]="generationType() === 'video' ? 'bg-cyan-600 text-white' : 'bg-transparent hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium">Video</button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Right column for prompts -->
+                  <div class="space-y-4">
+                    @if (generationType() === 'image') {
+                      <div>
+                        <h3 class="text-lg font-medium text-gray-300 mb-2">Describe Pose (Optional)</h3>
+                        <textarea [value]="imagePosePrompt()" (input)="onInputChange($event, imagePosePrompt)" rows="3" placeholder="e.g., 'standing heroically', 'casting a magic spell'..." class="w-full bg-gray-900/70 border border-gray-600 rounded-lg p-3 focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                      </div>
+                     }
+                     @if (generationType() === 'video') {
+                      <div class="space-y-4">
+                        <div>
+                          <h3 class="text-lg font-medium text-gray-300 mb-2">Describe Action (Optional)</h3>
+                          <textarea [value]="videoActionPrompt()" (input)="onInputChange($event, videoActionPrompt)" rows="2" placeholder="e.g., 'slowly turning to camera with a smirk'..." class="w-full bg-gray-900/70 border border-gray-600 rounded-lg p-3 focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                        </div>
+                        <div>
+                          <h3 class="text-lg font-medium text-gray-300 mb-2">Dialogue (Optional)</h3>
+                          <textarea [value]="videoDialogue()" (input)="onInputChange($event, videoDialogue)" rows="2" placeholder="A line for the character to speak..." class="w-full bg-gray-900/70 border border-gray-600 rounded-lg p-3 focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                        </div>
+                      </div>
+                     }
+                  </div>
+                </div>
+                <!-- Fine-Tune Section -->
+                <div class="border-t border-gray-700 pt-6">
+                  <h3 class="text-lg font-medium text-gray-300 mb-4">Fine-Tune Appearance (Optional)</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <textarea (input)="onInputChange($event, hairPrompt)" [value]="hairPrompt()" placeholder="Hair Style..." class="w-full h-20 bg-gray-900/70 border border-gray-600 rounded-lg p-2 text-sm focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                    <textarea (input)="onInputChange($event, outfitPrompt)" [value]="outfitPrompt()" placeholder="Outfit Details..." class="w-full h-20 bg-gray-900/70 border border-gray-600 rounded-lg p-2 text-sm focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                    <textarea (input)="onInputChange($event, physiquePrompt)" [value]="physiquePrompt()" placeholder="Physique..." class="w-full h-20 bg-gray-900/70 border border-gray-600 rounded-lg p-2 text-sm focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                    <textarea (input)="onInputChange($event, facePrompt)" [value]="facePrompt()" placeholder="Facial Features..." class="w-full h-20 bg-gray-900/70 border border-gray-600 rounded-lg p-2 text-sm focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                    <textarea (input)="onInputChange($event, eyesPrompt)" [value]="eyesPrompt()" placeholder="Eyes..." class="w-full h-20 bg-gray-900/70 border border-gray-600 rounded-lg p-2 text-sm focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+                  </div>
+                </div>
+             </div>
+          }
+          @if (generationMode() === 'combine') {
+             <div class="bg-gray-900/30 p-4 rounded-lg border border-gray-700">
+               <h3 class="text-lg font-medium text-gray-300 mb-2">Describe Scene (Optional)</h3>
+               <p class="text-sm text-gray-400 mb-3">Describe how the two characters should interact or be placed in the scene.</p>
+               <textarea [value]="imagePosePrompt()" (input)="onInputChange($event, imagePosePrompt)" rows="3" placeholder="e.g., 'standing back-to-back, ready for battle', 'shaking hands in a futuristic city'..." class="w-full bg-gray-900/70 border border-gray-600 rounded-lg p-3 focus:ring-2 focus:border-transparent transition-colors placeholder-gray-500 input-glow"></textarea>
+             </div>
+          }
+
+          <!-- Aspect Ratio Selector -->
+          <div [class]="generationMode() === 'remix' && generationType() === 'video' ? 'opacity-50' : ''">
+             <h3 class="text-xl font-medium text-gray-300 mb-3">Aspect Ratio</h3>
+             <div class="flex flex-wrap gap-2 bg-gray-900/50 rounded-lg p-2">
+               <button (click)="setAspectRatio('1:1')" [disabled]="generationMode() === 'remix' && generationType() === 'video'" [class]="aspectRatio() === '1:1' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium min-w-[80px] disabled:cursor-not-allowed">1:1</button>
+               <button (click)="setAspectRatio('3:4')" [disabled]="generationMode() === 'remix' && generationType() === 'video'" [class]="aspectRatio() === '3:4' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium min-w-[80px] disabled:cursor-not-allowed">3:4</button>
+               <button (click)="setAspectRatio('4:3')" [disabled]="generationMode() === 'remix' && generationType() === 'video'" [class]="aspectRatio() === '4:3' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium min-w-[80px] disabled:cursor-not-allowed">4:3</button>
+               <button (click)="setAspectRatio('16:9')" [disabled]="generationMode() === 'remix' && generationType() === 'video'" [class]="aspectRatio() === '16:9' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium min-w-[80px] disabled:cursor-not-allowed">16:9</button>
+               <button (click)="setAspectRatio('9:16')" [disabled]="generationMode() === 'remix' && generationType() === 'video'" [class]="aspectRatio() === '9:16' ? 'bg-cyan-600 text-white' : 'bg-gray-700 hover:bg-gray-600'" class="flex-1 py-2 px-4 rounded-md transition-colors font-medium min-w-[80px] disabled:cursor-not-allowed">9:16</button>
+             </div>
+             @if (generationMode() === 'remix' && generationType() === 'video') {
+                <p class="text-xs text-gray-500 mt-2">Aspect ratio is not applicable for video generation.</p>
+             }
+          </div>
+       </div>
+    </section>
+
+    <!-- STAGE 3: GENERATE & VIEW -->
+    <section class="space-y-8">
+      <div class="flex justify-center">
+        <button 
+          (click)="handleRemix()" 
+          [disabled]="isLoading() || !baseCharacterImage() || !styleCharacterImage()"
+          class="w-full max-w-md py-4 px-6 text-xl font-bold text-white rounded-lg transition-all duration-300 ease-in-out
+                 bg-gradient-to-r from-cyan-500 to-fuchsia-500 
+                 hover:scale-105
+                 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 disabled:saturate-50
+                 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 btn-main-glow">
+          @if (isLoading()) {
+            <span>Processing...</span>
+          } @else {
+            <span>
+              @if (generationMode() === 'combine') {
+                CREATE SCENE
+              } @else if (generationType() === 'image') {
+                REMIX CHARACTER
+              } @else {
+                GENERATE VIDEO
+              }
+            </span>
+          }
+        </button>
+      </div>
+
+      <div class="bg-gray-800/40 border border-gray-700 rounded-2xl min-h-[500px] flex items-center justify-center p-6">
+        @if (isLoading()) {
+          <div class="text-center space-y-4">
+            <div class="loader mx-auto"></div>
+            <p class="text-lg text-gray-300 font-medium">{{ loadingMessage() }}</p>
+          </div>
+        } @else if (error()) {
+          <div class="text-center text-red-400 bg-red-900/30 border border-red-500 p-6 rounded-lg max-w-lg">
+            <svg class="mx-auto h-12 w-12 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+            <h3 class="font-bold text-xl mb-2">SYSTEM ERROR</h3>
+            <p>{{ error() }}</p>
+          </div>
+        } @else if (generatedImage()) {
+          <div class="w-full text-center">
+            <h2 class="text-3xl font-semibold text-white mb-4">GENERATION COMPLETE</h2>
+            <img [src]="generatedImage()" alt="Generated Creation" class="w-full max-w-lg mx-auto object-contain rounded-lg shadow-2xl shadow-black/50 border-2 border-cyan-500/50">
+          </div>
+        } @else if (generatedVideo()) {
+          <div class="w-full text-center">
+             <h2 class="text-3xl font-semibold text-white mb-4">VIDEO RENDER COMPLETE</h2>
+             <video [src]="generatedVideo()" controls autoplay loop class="w-full max-w-lg mx-auto rounded-lg shadow-2xl shadow-black/50 border-2 border-cyan-500/50"></video>
+          </div>
+        } @else {
+          <div class="text-center text-gray-500">
+             <svg class="mx-auto h-20 w-20 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+            <p class="text-2xl font-bold">Awaiting Input</p>
+            <p class="text-md mt-1">Define characters and configure your generation to begin.</p>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</main>
